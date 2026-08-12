@@ -190,3 +190,80 @@ CONSOLE MESSAGE
 ==============================*/
 
 console.log("%cWelcome to Jan Russel's Portfolio","color:#3b82f6;font-size:18px;font-weight:bold;");
+
+
+/*==============================
+CAROUSEL FUNCTIONALITY
+==============================*/
+
+function changeSlide(button, direction){
+
+const carousel = button.closest('.carousel-container');
+
+const slides = carousel.querySelectorAll('.carousel-slide');
+
+const dots = carousel.querySelectorAll('.dot');
+
+let currentIndex = Array.from(slides).findIndex(slide => slide.classList.contains('active'));
+
+let newIndex = (currentIndex + direction + slides.length) % slides.length;
+
+slides[currentIndex].classList.remove('active');
+
+dots[currentIndex].classList.remove('active');
+
+slides[newIndex].classList.add('active');
+
+dots[newIndex].classList.add('active');
+
+}
+
+function currentSlide(dot, index){
+
+const carousel = dot.closest('.carousel-container');
+
+const slides = carousel.querySelectorAll('.carousel-slide');
+
+const dots = carousel.querySelectorAll('.dot');
+
+const currentIndex = Array.from(slides).findIndex(slide => slide.classList.contains('active'));
+
+slides[currentIndex].classList.remove('active');
+
+dots[currentIndex].classList.remove('active');
+
+slides[index].classList.add('active');
+
+dots[index].classList.add('active');
+
+}
+
+const carouselContainers = document.querySelectorAll('.carousel-container');
+
+if(carouselContainers.length){
+
+setInterval(()=>{
+
+carouselContainers.forEach(carousel=>{
+
+const slides = carousel.querySelectorAll('.carousel-slide');
+
+const dots = carousel.querySelectorAll('.dot');
+
+const currentIndex = Array.from(slides).findIndex(slide => slide.classList.contains('active'));
+
+const nextIndex = (currentIndex + 1) % slides.length;
+
+slides[currentIndex].classList.remove('active');
+
+dots[currentIndex].classList.remove('active');
+
+slides[nextIndex].classList.add('active');
+
+dots[nextIndex].classList.add('active');
+
+});
+
+}, 4000);
+
+}
